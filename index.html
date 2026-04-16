@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI';
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  color:white;
+}
+
+/* SCREEN */
+.screen {
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.active { display:flex; }
+
+h1, p {
+  text-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+button {
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d88;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* HEART */
+.heart {
+  position:absolute;
+  bottom:-50px;
+  animation:up 5s linear infinite;
+}
+@keyframes up {
+  to { transform:translateY(-100vh); opacity:0; }
+}
+
+/* GAME */
+#gameArea {
+  width:100%;
+  height:60vh;
+  position:relative;
+}
+.target {
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* SLIDER */
+.slider {
+  width:260px;
+  height:260px;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 0 20px pink;
+}
+.slides {
+  display:flex;
+  transition:0.5s;
+}
+.slides img {
+  width:260px;
+  height:260px;
+  object-fit:cover;
+}
+
+/* CAKE */
+.cake {
+  position: relative;
+  width: 200px;
+  height: 150px;
+}
+.layer1 {background:#ff6f91;width:200px;height:60px;position:absolute;bottom:0;border-radius:10px;}
+.layer2 {background:#ff85a2;width:140px;height:50px;position:absolute;bottom:60px;left:30px;border-radius:10px;}
+.cream {background:white;width:140px;height:15px;position:absolute;bottom:95px;left:30px;border-radius:10px;}
+.topping {width:12px;height:12px;background:white;border-radius:50%;position:absolute;}
+.candle {width:10px;height:40px;background:white;position:absolute;bottom:110px;left:95px;}
+.flame {
+  width:12px;height:18px;background:gold;border-radius:50%;
+  position:absolute;bottom:150px;left:94px;
+  animation:flicker 0.5s infinite;
+}
+@keyframes flicker {
+  0%{opacity:1}
+  50%{opacity:0.5}
+  100%{opacity:1}
+}
+
+/* CONFETTI */
+.confetti {
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  top:-10px;
+  animation:fall 3s linear;
+}
+@keyframes fall {
+  to {transform:translateY(100vh);opacity:0;}
+}
+
+/* BIG NAME */
+.big-name {
+  font-size:40px;
+  animation:zoom 2s ease;
+}
+@keyframes zoom {
+  from {transform:scale(0);}
+  to {transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div class="screen active" id="s1">
+<h1>Masukin Kode dulu dong 👉👈😝</h1>
+<input type="password" id="code">
+<button onclick="unlock()">Buka 💖</button>
+</div>
+
+<!-- INTRO -->
+<div class="screen" id="s2">
+<h1>Hai Sayang 💖</h1>
+<p>Aku punya sesuatu buat kamu...</p>
+<button onclick="next(2)">Lanjut</button>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="s3">
+<h1>Main dulu yukk😆</h1>
+<p>Klik hati seberapa sayang kamu sama akuuu!</p>
+<h2 id="score">0</h2>
+<div id="gameArea"></div>
+<button onclick="next(3)">Lanjut</button>
+</div>
+
+<!-- GALERI -->
+<div class="screen" id="s4">
+<h1>The cutest, sweetest, and most beautiful photo/image 📸</h1>
+
+<div class="slider">
+  <div class="slides" id="slides">
+    <img src="cantik.jpeg">
+    <img src="cantik2.jpeg">
+    <img src="cantik6.jpeg">
+    <img src="cantik3.jpeg">
+    <img src="cantik4.jpeg">
+    <img src="cantik5.jpeg">
+  </div>
+</div>
+
+<div class="nav-btn">
+  <button onclick="prev()">◀</button>
+  <button onclick="nextSlide()">▶</button>
+</div>
+<button onclick="next(4)">Lanjut ❤️</button>
+</div>
+
+<!-- KUE -->
+<div class="screen" id="s5">
+<h1>Happy Birthday Sayangg🎉</h1>
+<p>Make a wish... 💫</p>
+
+<div class="cake">
+  <div class="layer1"></div>
+  <div class="layer2"></div>
+  <div class="cream"></div>
+
+  <div class="topping" style="left:40px; bottom:105px;"></div>
+  <div class="topping" style="left:70px; bottom:105px;"></div>
+  <div class="topping" style="left:100px; bottom:105px;"></div>
+
+  <div class="candle"></div>
+  <div class="flame" id="flame"></div>
+</div>
+
+<button onclick="blow()">Tiup Lilin 💨</button>
+</div>
+
+<!-- PESAN -->
+<div class="screen" id="s6">
+<h1>Sedikit Pesan untukmu 💌</h1>
+<p>
+Selamat ulang tahun yaa KESAYANGANKUU...CANTIKKU...CINTAKU... 🌷
+
+Mungkin kita nggak pernah kasih nama yang jelas buat hubungan ini. Bukan pacaran, tapi juga bukan sekadar teman biasa. Tapi satu hal yang aku tahu, aku selalu ingin ada di perjalanan hidup kamu—hari ini, besok, dan seterusnya.
+
+Aku nggak janji semuanya bakal selalu mudah. Tapi aku janji, selama aku masih bisa bertahan, aku akan tetap berjuang bareng kamu. Pelan-pelan, tanpa harus terburu-buru, tapi pasti.
+
+Terima kasih sudah jadi bagian penting di hidup aku. Terima kasih juga karena selalu jadi alasan aku belajar untuk lebih baik lagi.
+
+Di umur kamu yang sekarang, aku cuma berharap kamu selalu dikelilingi hal-hal baik, belajar yang rajin, dimudahkan segala urusan, dan tetap jadi diri kamu yang kuat dan tulus itu.
+
+Dan kalau nanti suatu saat kita benar-benar punya tujuan yang sama, aku mau kita sampai di sana bareng.
+
+Sekali lagi, selamat ulang tahun.
+Aku di sini, dan aku selalu ada terus untukmu… dengan cara yang kita pahami berdua 🤍 🤍 🤍
+
+And at the end of everything, I just want you to know… I’m always here for you, no matter what happens. We may not have a label, but what I feel for you is real, and I’ll keep choosing you—quietly, sincerely, and endlessly...🤍💕🫶🌹🌷💐
+
+</p>
+<button onclick="next(6)">Terakhir</button>
+</div>
+
+<!-- END -->
+<div class="screen" id="s7">
+<h1 class="big-name">I Love You 💖</h1>
+<p class="big-name">Cellyyyy🫶🤍💕</p>
+</div>
+
+<script>
+
+/* UNLOCK */
+function unlock(){
+  if(document.getElementById("code").value==="iloveyou"){
+    next(1);
+  } else alert("Salah 😅");
+}
+
+function next(n){
+  document.getElementById("s"+n).classList.remove("active");
+  document.getElementById("s"+(n+1)).classList.add("active");
+  if(n==2) startGame();
+}
+
+/* HEART FLOAT */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"%";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+/* GAME */
+let score=0;
+function startGame(){
+  let area=document.getElementById("gameArea");
+  setInterval(()=>{
+    let t=document.createElement("div");
+    t.className="target";
+    t.innerHTML="💖";
+    t.style.left=Math.random()*90+"%";
+    t.style.top=Math.random()*80+"%";
+    t.onclick=()=>{
+      score++;
+      document.getElementById("score").innerText=score;
+      t.remove();
+    };
+    area.appendChild(t);
+    setTimeout(()=>t.remove(),2000);
+  },700);
+}
+
+/* SLIDER */
+let index=0;
+function nextSlide(){
+  index=(index+1)%3;
+  document.getElementById("slides").style.transform="translateX(-"+(index*260)+"px)";
+}
+function prev(){
+  index=(index-1+3)%3;
+  document.getElementById("slides").style.transform="translateX(-"+(index*260)+"px)";
+}
+
+/* CONFETTI */
+function confetti(){
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=["#fff","#ff4d88","#ffd1dc"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* CAKE */
+function blow(){
+  document.getElementById("flame").style.display="none";
+
+  confetti();
+
+  document.body.style.background=
+  "radial-gradient(circle at center,#ffdde1,#ff9a9e)";
+
+  setTimeout(()=>{
+    next(5);
+  },1500);
+}
+
+</script>
+
+</body>
+</html>
